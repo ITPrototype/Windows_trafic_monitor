@@ -1,0 +1,6 @@
+scapy>=2.6
+psutil>=6.0
+rich>=13.0
+dnspython>=2.6
+# Ixtiyoriy: oflayn GeoIP uchun (data/GeoLite2-City.mmdb bilan birga)
+# geoip2>=4.8

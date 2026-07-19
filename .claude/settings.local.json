@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($py = \\(Get-Command python -ErrorAction SilentlyContinue\\).Source; \"python: $py\"; if \\($py\\) { python --version }; $go = \\(Get-Command go -ErrorAction SilentlyContinue\\).Source; \"go: $go\"; $rust = \\(Get-Command cargo -ErrorAction SilentlyContinue\\).Source; \"cargo: $rust\"; $node = \\(Get-Command node -ErrorAction SilentlyContinue\\).Source; \"node: $node\")",
+      "PowerShell($npcap = Test-Path \"C:\\\\Windows\\\\System32\\\\Npcap\"; \"Npcap installed: $npcap\"; $pktmon = \\(Get-Command pktmon.exe -ErrorAction SilentlyContinue\\).Source; \"pktmon: $pktmon\"; \"--- pip pkgs ---\"; python -m pip list 2>$null | Select-String -Pattern \"psutil|scapy|rich|geoip|maxmind|dnspython\")",
+      "PowerShell(python -m pip install --quiet psutil rich 2>&1 | Select-Object -Last 5; \"exit=$LASTEXITCODE\"; python -c \"import psutil, rich, scapy, dns; print\\('psutil', psutil.__version__\\); print\\('ok'\\)\")"
+    ]
+  }
+}
